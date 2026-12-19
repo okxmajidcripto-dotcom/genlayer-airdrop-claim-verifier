@@ -45,7 +45,28 @@ not a rubber stamp.
 - `verify_claim(claim: str, evidence_url: str) -> str` (write)
 - `get_count() -> int`, `get_latest() -> str`, `get_record(index: int) -> str` (views)
 
-## Next step
+## Deployed (GenLayer Testnet Clarke, chain 4221, 19 Dec 2026)
 
-Redeploy unchanged on Clarke (chain 4221) once testnet GEN is funded;
-the source has no Studionet-specific code.
+Clarke runs GenVM v0.4, so the Clarke source
+(`airdrop_claim_verifier_clarke.py`) uses the v0.4 runner
+(`py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0`),
+`import genlayer as gl`, `gl.contract.Contract` and
+`gl.storage.DynArray`. The logic is otherwise unchanged. The older
+Studionet runner/API was tested on Clarke first and finished with an
+execution error, including for a minimal storage contract.
+
+| Item | Value |
+|---|---|
+| Contract | `0xEf3774C76677832399dDc46F7460308Cec6A450b` |
+| Deploy tx | `0x7b426f1c071916fa6f3905b3c729faeca98a97ffbc67a909eb5f80388e761806` — decided/accepted, MAJORITY_AGREE, FINISHED_WITH_RETURN |
+| Write | `0x994f4cec3fdeb1bc0cbc61e28db99cec61e40d736e4c847d39039fe594ac7ae8` — `verify_claim("GenLayer Testnet Clarke uses chain ID 4221", "https://docs.genlayer.com/developers/networks")`, decided/accepted, MAJORITY_AGREE, FINISHED_WITH_RETURN |
+| Deployer | `0x567B74a69224f3D1D6E10CbEa6196531849978EE` |
+| Chain RPC | `https://rpc.testnet-chain.genlayer.com` (4221) |
+
+Honest limitation: GenLayer's docs state that Clarke `gen_call` reads
+need a Clarke GenLayer node RPC that is not published yet. On
+19 Dec 2026 the chain RPC returned `-32601: the method gen_call does
+not exist/is not available` for `get_count()` and `get_latest()`, so
+the stored verdict label on Clarke has not been read back yet. The
+deploy and write consensus results above are from the Clarke
+consensus contracts via genlayer-py 0.19.2 `testnet_clarke`.
