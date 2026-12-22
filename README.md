@@ -70,3 +70,13 @@ not exist/is not available` for `get_count()` and `get_latest()`, so
 the stored verdict label on Clarke has not been read back yet. The
 deploy and write consensus results above are from the Clarke
 consensus contracts via genlayer-py 0.19.2 `testnet_clarke`.
+
+## v2 (22 Dec 2026) - steward feedback fix
+Deterministic airdrop rules now gate PROVEN: https evidence, every
+number and $TICKER in the claim must appear in evidence, an airdrop
+mechanic keyword must be named and present in evidence, evidence
+readable. LLM PROVEN + any rule fail = UNPROVEN. Consensus compares
+the full {"verdict","rules"} encoding; it is stored on-chain.
+Deployed Studionet: 0x1eEf4089fF4bc0DD97b60F4bDB3e3D7622e453b2
+deploy tx 0xae02c6b05521b725a978762c15d7757b5f648487038519c66570b59eec9d5a8f,
+verify tx 0x462744585a47262d20f32dac2499684d0788a574be67c7e8a148f87d06ea83f0.
